@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 연구실 영작 코치</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1><span class="emoji">🏫</span> 우리 연구실 영작 코치</h1>
+  <span class="sub">내 연구 노트로 연습 · 우리 연구실 문체로 첨삭</span>
+  <div class="hdr-btns">
+    <button id="notesBtn" class="btn-ghost sm" title="문제 소재 고르기: 노트 폴더(옵시디언) 또는 올린 랩노트">📒 내 랩노트</button>
+    <button id="labBtn" class="btn-ghost sm" title="연구실 논문을 올리면 그 문체로 채점">🏫 우리 연구실</button>
+    <button id="statsBtn" class="btn-ghost sm" title="자주 틀린 유형과 섹션별 점수">📊 내 약점</button>
+  </div>
+</header>
+
+<main>
+  <!-- 내 랩노트 -->
+  <section id="notes" class="stats lab notes" hidden>
+    <div class="stats-head">
+      <span class="stats-title">📒 내 랩노트</span>
+      <span id="notesSub" class="stats-sub"></span>
+      <button id="notesClose" class="btn-ghost sm">닫기</button>
+    </div>
+    <div class="src-pick">
+      <span class="src-label">문제 소재</span>
+      <div class="seg" id="srcSeg">
+        <button class="seg-btn" data-src="vault">🗂 노트 폴더(옵시디언)</button>
+        <button class="seg-btn" data-src="upload">📒 올린 랩노트</button>
+      </div>
+    </div>
+    <div id="notesSource" class="notes-source"></div>
+    <div class="lab-intro">
+      옵시디언을 쓰지 않아도 돼요. 랩노트 파일을 올린 뒤 위에서 <b>📒 올린 랩노트</b>를 고르면 그 노트로 문제를 내요.
+      둘은 섞지 않고, 고른 쪽에서만 문제를 내요.
+    </div>
+
+    <label id="notesDrop" class="lab-drop">
+      <input id="notesFile" type="file" accept=".pdf,.docx,.txt,.md" multiple hidden>
+      <span class="lab-drop-main">📒 여기로 끌어 놓거나 눌러서 랩노트 고르기</span>
+      <span class="lab-drop-sub">PDF · Word(.docx) · txt · md — 최대 <span id="notesMax">30</span>개 · 한글(.hwp)은 PDF나 Word로 저장해서 올려 주세요</span>
+    </label>
+    <div id="notesFiles" class="lab-files"></div>
+
+    <div class="lab-actions">
+      <button id="notesSetBtn" class="btn-primary" hidden>올린 랩노트로 새 세트 만들기</button>
+      <span id="notesStatus" class="status"></span>
+    </div>
+  </section>
+
+  <!-- 우리 연구실 -->
+  <section id="lab" class="stats lab" hidden>
+    <div class="stats-head">
+      <span class="stats-title">🏫 우리 연구실</span>
+      <span id="labSub" class="stats-sub"></span>
+      <button id="labClose" class="btn-ghost sm">닫기</button>
+    </div>
+    <div class="lab-intro">
+      연구실 논문(과 교수님 첨삭본)을 올리고 <b>연구실 기준 만들기</b>를 누르면, Claude가 한 번 읽고
+      연구실이 즐겨 쓰는 문장·표현·용어를 기준으로 정리해요. 그다음부터 채점은 그 기준을 따릅니다.
+    </div>
+
+    <label id="labDrop" class="lab-drop">
+      <input id="labFile" type="file" accept=".pdf,.docx,.txt,.md" multiple hidden>
+      <span class="lab-drop-main">📄 여기로 끌어 놓거나 눌러서 파일 고르기</span>
+      <span class="lab-drop-sub">PDF · Word(.docx, 변경 내용 추적·메모도 읽음) · txt · md — 최대 <span id="labMax">6</span>개</span>
+    </label>
+    <div id="labFiles" class="lab-files"></div>
+
+    <div class="lab-actions">
+      <button id="labBuildBtn" class="btn-primary">연구실 기준 만들기</button>
+      <span id="labStatus" class="status"></span>
+    </div>
+
+    <div id="labGuideWrap" class="lab-guide-wrap" hidden>
+      <div class="lab-guide-head">
+        <span class="block-title">연구실 기준</span>
+        <label class="lab-toggle"><input id="labEnabled" type="checkbox"> 채점에 반영</label>
+        <span id="labMeta" class="lab-meta"></span>
+      </div>
+      <textarea id="labGuide" rows="14" spellcheck="false"></textarea>
+      <div class="lab-actions">
+        <button id="labSaveBtn" class="btn">기준 저장</button>
+        <span id="labSaveStatus" class="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 내 약점 -->
+  <section id="stats" class="stats" hidden>
+    <div class="stats-head">
+      <span class="stats-title">📊 내 약점</span>
+      <span id="statsSub" class="stats-sub"></span>
+      <button id="statsClose" class="btn-ghost sm">닫기</button>
+    </div>
+    <div id="statsBody"></div>
+  </section>
+
+  <!-- 진행 -->
+  <section id="progress" class="progress" hidden>
+    <div class="dots" id="dots"></div>
+    <div class="prog-right">
+      <span id="progText" class="prog-text">오늘의 세트</span>
+      <button id="newSetTop" class="btn-ghost sm" title="새 세트 만들기">↻ 새 세트</button>
+    </div>
+  </section>
+
+  <!-- 로딩 -->
+  <section id="loading" class="loading">
+    <div class="spinner"></div>
+    <div id="loadingText">오늘의 7문항 준비 중… (연구 노트에서 생성, 최대 1~2분)</div>
+  </section>
+
+  <!-- 문항 -->
+  <section id="exercise" class="exercise" hidden>
+    <div class="ex-head">
+      <span class="sec-badge" id="secBadge">Results</span>
+      <span class="sec-ko" id="secKo">결과</span>
+      <span class="src" id="src"></span>
+    </div>
+    <div id="focusNote" class="focus-note" hidden></div>
+
+    <div class="korean-label">아래 한국어를 영어로 번역하세요</div>
+    <div class="korean" id="korean"></div>
+
+    <div class="hints-wrap">
+      <div class="hints-label">핵심 단어 힌트</div>
+      <div class="hints" id="hints"></div>
+    </div>
+
+    <textarea id="userText" rows="5" placeholder="여기에 영어로 번역해 보세요…"></textarea>
+    <div class="actions">
+      <button id="gradeBtn" class="btn-primary">채점하기</button>
+      <span id="labNote" class="lab-note" hidden title="우리 연구실 기준으로 채점해요">🏫 우리 연구실 기준 반영</span>
+      <span id="status" class="status"></span>
+    </div>
+
+    <!-- 결과 -->
+    <div id="result" class="result" hidden>
+      <div class="score-row">
+        <div id="scoreBadge" class="score-badge">–</div>
+        <div id="scoreReason" class="score-reason"></div>
+      </div>
+      <div class="block">
+        <div class="block-title">교정 (인라인 diff)</div>
+        <div id="diff" class="diff"></div>
+      </div>
+      <div class="block">
+        <div class="block-title">주요 교정 <span class="hint">유형별</span></div>
+        <div id="errors" class="errors"></div>
+      </div>
+      <details class="block" open>
+        <summary id="modelAnswerTitle" class="block-title">모범답안 (저널 문체)</summary>
+        <div id="modelAnswer" class="model-answer"></div>
+      </details>
+      <details class="block">
+        <summary class="block-title">반복 팁</summary>
+        <ul id="tips" class="tips"></ul>
+      </details>
+    </div>
+
+    <div class="nav">
+      <button id="nextBtn" class="btn" hidden>다음 문항 →</button>
+    </div>
+  </section>
+
+  <!-- 완료 -->
+  <section id="done" class="done" hidden>
+    <div class="done-emoji">🎉</div>
+    <div class="done-title">오늘 세트 완료!</div>
+    <div class="done-sub" id="doneSub"></div>
+    <div class="done-weak" id="doneWeak"></div>
+    <button id="newSetBtn" class="btn-primary">새 세트 시작</button>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

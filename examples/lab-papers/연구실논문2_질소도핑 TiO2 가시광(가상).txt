@@ -1,0 +1,36 @@
+[Fictional example paper for testing the "우리 연구실" (our lab) feature of our-lab-writing-coach. It is not a real publication. The lab, the data and the numbers are invented. Figures and references are omitted.]
+
+Nitrogen-doped TiO2 for visible-light photocatalytic degradation of tetracycline
+
+Example Photocatalysis Lab (fictional)
+
+
+Abstract
+
+We prepared nitrogen-doped TiO2 (N-TiO2) by a sol–gel method with urea as the nitrogen source, at urea-to-titanium molar ratios of 1 and 2. We calcined the samples at 450 °C for 2 h. Nitrogen doping narrowed the band gap from 3.20 to 2.91 eV. Under visible light (λ > 420 nm), the sample with a ratio of 2 (N2) removed 81% of tetracycline (TC, 20 mg L⁻¹) in 120 min, whereas undoped TiO2 removed 9%. Its pseudo-first-order rate constant (k = 0.014 min⁻¹) was 18-fold higher than that of undoped TiO2. N2 retained 94% of its initial removal after five cycles. These results suggest that N-TiO2 is a candidate for treating antibiotic wastewater under visible light.
+
+
+1. Introduction
+
+Antibiotics such as tetracycline (TC) are frequently detected in surface water. TiO2 absorbs only UV light (< 387 nm) because of its wide band gap (3.2 eV), which limits its use under sunlight. Nitrogen doping introduces N 2p states above the valence band and extends the absorption into the visible range. The optimal nitrogen content, however, differs between studies. Here, we compared two urea ratios and measured the band gap, the visible-light activity and the stability of N-TiO2.
+
+
+2. Experimental
+
+We mixed titanium isopropoxide (TTIP, 10 mL) with ethanol (40 mL) and added an aqueous urea solution to reach urea:Ti = 1 or 2. We dried the gels at 80 °C and calcined them at 450 °C for 2 h. We denote the samples N1 and N2. We measured the band gap by UV–Vis diffuse reflectance spectroscopy (DRS) with Tauc plots.
+
+For the photocatalytic tests, we dispersed 50 mg of catalyst in 100 mL of TC solution (20 mg L⁻¹) and stirred the suspension in the dark for 30 min. We irradiated it with a 300 W xenon lamp equipped with a 420 nm cut-off filter. We measured the TC concentration by HPLC at 357 nm. We ran all tests in triplicate and report the mean ± standard deviation (n = 3).
+
+
+3. Results and discussion
+
+3.1 Band gap. The band gap decreased from 3.20 eV (undoped) to 3.02 eV (N1) and 2.91 eV (N2). X-ray photoelectron spectroscopy (XPS) showed an N 1s peak at 400.1 eV for both doped samples, which is consistent with interstitial nitrogen.
+
+3.2 Visible-light activity. N2 removed 81 ± 3% of TC in 120 min, N1 removed 63 ± 2%, and undoped TiO2 removed 9 ± 1%. The rate constant of N2 (0.014 min⁻¹) was 1.7-fold higher than that of N1 (0.0083 min⁻¹). We attribute the higher activity of N2 to its stronger visible-light absorption.
+
+3.3 Stability. After five cycles, N2 retained 94% of its initial removal. The XRD patterns before and after the cycles were identical, which indicates that the anatase structure was stable.
+
+
+4. Conclusions
+
+Nitrogen doping with urea narrowed the band gap of sol–gel TiO2 to 2.91 eV and enabled TC degradation under visible light. N2 gave a rate constant of 0.014 min⁻¹ and retained 94% of its activity after five cycles. We will next test N2 in real wastewater.

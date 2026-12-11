@@ -1,0 +1,2 @@
+# Windows 실행 파일(.bat)은 어디서 받아도 CRLF 줄바꿈으로(LF면 cmd가 줄을 잘못 읽을 수 있음)
+*.bat text eol=crlf
